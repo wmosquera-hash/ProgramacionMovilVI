@@ -1,0 +1,10 @@
+{
+  "jewelries": [
+    { "id": 1, "name": "Set Pulseras Fe", "category": "Oro Goldfield", "price": 10.00, "image": "assets/images/pulseras_fe.jpg", "description": "Set de 3 pulseras, arbol de la vida, infinito y dije Fe" },
+    { "id": 2, "name": "Set Flor Blanca", "category": "Oro Goldfield", "price": 5.00, "image": "assets/images/flor_blanca.jpg", "description": "Collar + aretes flor perlada blanca con dorado" },
+    { "id": 3, "name": "Aretes Flor Turquesa", "category": "Oro Goldfield", "price": 7.00, "image": "assets/images/flor_turquesa.jpg", "description": "Aretes flor turquesa con bolitas doradas" },
+    { "id": 4, "name": "Set Flor Dorada", "category": "Oro", "price": 18.00, "image": "assets/images/oro_flor.jpg", "description": "Collar y aretes flor dorada en oro" },
+    { "id": 5, "name": "Set Flor Plata", "category": "Plata", "price": 13.00, "image": "assets/images/plata_flor.jpg", "description": "Collar y aretes flor plateada" },
+    { "id": 6, "name": "Set Flor Oro Blanco", "category": "Oro Blanco", "price": 22.00, "image": "assets/images/oro_blanco_flor.jpg", "description": "Collar y aretes flor en oro blanco" }
+  ]
+}

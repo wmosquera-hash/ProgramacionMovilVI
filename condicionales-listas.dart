@@ -46,8 +46,5 @@ void main() {
   print(frutas[3]);
 
   //Eliminar elementos de una lista
-  //DArt es sensible a mayúsculas y minúsculas
-  frutas.remove("Pera");
-  print(frutas);
-}
+  //DArt es sensible a mayúsculas y minúscu
 
