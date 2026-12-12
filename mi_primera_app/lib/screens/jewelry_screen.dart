@@ -2,8 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/jewelry_provider.dart';
-import 'appointment_screen.dart';
+import '../providers/cart_provider.dart';
 import '../widgets/jewelry_card.dart';
+import 'appointment_screen.dart';
+import 'cart_screen.dart';
+import 'admin_login_screen.dart';
 
 class JewelryScreen extends StatefulWidget {
   const JewelryScreen({super.key});
@@ -16,7 +19,10 @@ class _JewelryScreenState extends State<JewelryScreen> {
   @override
   void initState() {
     super.initState();
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+
       Provider.of<JewelryProvider>(context, listen: false).load();
     });
   }
@@ -33,12 +39,54 @@ class _JewelryScreenState extends State<JewelryScreen> {
           'VIRTUOSA',
           style: TextStyle(color: Colors.amber, fontWeight: FontWeight.bold),
         ),
+        actions: [
+          // Acceso privado de administración
+          IconButton(
+            tooltip: 'Administración privada',
+            icon: const Icon(Icons.lock_outline, color: Colors.amber, size: 26),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const AdminLoginScreen()),
+              );
+            },
+          ),
+
+          // Carrito de compras
+          Consumer<CartProvider>(
+            builder: (context, cart, child) {
+              return IconButton(
+                tooltip: 'Carrito de compras',
+                icon: Badge(
+                  isLabelVisible: cart.totalItems > 0,
+                  label: Text('${cart.totalItems}'),
+                  child: const Icon(
+                    Icons.shopping_cart_outlined,
+                    color: Colors.amber,
+                    size: 28,
+                  ),
+                ),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const CartScreen()),
+                  );
+                },
+              );
+            },
+          ),
+
+          const SizedBox(width: 12),
+        ],
       ),
+
+      // Catálogo de joyas
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Filtros por categorías
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(
@@ -56,7 +104,10 @@ class _JewelryScreenState extends State<JewelryScreen> {
                 }).toList(),
               ),
             ),
+
             const SizedBox(height: 12),
+
+            // Productos del catálogo
             Expanded(
               child: GridView.builder(
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -68,6 +119,7 @@ class _JewelryScreenState extends State<JewelryScreen> {
                 itemCount: joyas.length,
                 itemBuilder: (context, index) {
                   final joya = joyas[index];
+
                   return JewelryCard(jewelry: joya);
                 },
               ),
@@ -75,6 +127,8 @@ class _JewelryScreenState extends State<JewelryScreen> {
           ],
         ),
       ),
+
+      // Reservas VIP
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
           Navigator.push(
@@ -88,3 +142,4 @@ class _JewelryScreenState extends State<JewelryScreen> {
     );
   }
 }
+
