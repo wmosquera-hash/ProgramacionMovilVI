@@ -7,6 +7,7 @@ import '../widgets/jewelry_card.dart';
 import 'appointment_screen.dart';
 import 'cart_screen.dart';
 import 'admin_login_screen.dart';
+import 'api_jewelry_screen.dart';
 
 class JewelryScreen extends StatefulWidget {
   const JewelryScreen({super.key});
@@ -40,6 +41,18 @@ class _JewelryScreenState extends State<JewelryScreen> {
           style: TextStyle(color: Colors.amber, fontWeight: FontWeight.bold),
         ),
         actions: [
+          // Catálogo en línea mediante API REST
+          IconButton(
+            tooltip: 'Catálogo en línea',
+            icon: const Icon(Icons.language, color: Colors.amber, size: 26),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const ApiJewelryScreen()),
+              );
+            },
+          ),
+
           // Acceso privado de administración
           IconButton(
             tooltip: 'Administración privada',
@@ -142,4 +155,3 @@ class _JewelryScreenState extends State<JewelryScreen> {
     );
   }
 }
-
