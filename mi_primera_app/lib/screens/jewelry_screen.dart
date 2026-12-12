@@ -17,6 +17,10 @@ class JewelryScreen extends StatefulWidget {
 }
 
 class _JewelryScreenState extends State<JewelryScreen> {
+  final TextEditingController _searchController = TextEditingController();
+
+  String _searchQuery = '';
+
   @override
   void initState() {
     super.initState();
@@ -29,9 +33,23 @@ class _JewelryScreenState extends State<JewelryScreen> {
   }
 
   @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final provider = Provider.of<JewelryProvider>(context);
-    final joyas = provider.filtered;
+
+    // Búsqueda por nombre o descripción
+    final joyas = provider.filtered.where((joya) {
+      final nombre = joya.name.toLowerCase();
+      final descripcion = joya.description.toLowerCase();
+      final consulta = _searchQuery.trim().toLowerCase();
+
+      return nombre.contains(consulta) || descripcion.contains(consulta);
+    }).toList();
 
     return Scaffold(
       appBar: AppBar(
@@ -93,12 +111,42 @@ class _JewelryScreenState extends State<JewelryScreen> {
         ],
       ),
 
-      // Catálogo de joyas
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Buscador de joyas
+            TextField(
+              controller: _searchController,
+              onChanged: (value) {
+                setState(() {
+                  _searchQuery = value;
+                });
+              },
+              decoration: InputDecoration(
+                hintText: 'Buscar joyas por nombre o descripción',
+                prefixIcon: const Icon(Icons.search),
+                suffixIcon: _searchQuery.isNotEmpty
+                    ? IconButton(
+                        tooltip: 'Limpiar búsqueda',
+                        icon: const Icon(Icons.clear),
+                        onPressed: () {
+                          _searchController.clear();
+                          setState(() {
+                            _searchQuery = '';
+                          });
+                        },
+                      )
+                    : null,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 16),
+
             // Filtros por categorías
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
@@ -120,22 +168,54 @@ class _JewelryScreenState extends State<JewelryScreen> {
 
             const SizedBox(height: 12),
 
-            // Productos del catálogo
+            // Productos y resultados de búsqueda
             Expanded(
-              child: GridView.builder(
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  childAspectRatio: 0.75,
-                  crossAxisSpacing: 10,
-                  mainAxisSpacing: 10,
-                ),
-                itemCount: joyas.length,
-                itemBuilder: (context, index) {
-                  final joya = joyas[index];
+              child: joyas.isEmpty
+                  ? Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.search_off,
+                            size: 56,
+                            color: Colors.grey,
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            _searchQuery.isEmpty
+                                ? 'No hay joyas en esta categoría.'
+                                : 'No se encontraron joyas.',
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(fontSize: 16),
+                          ),
+                          if (_searchQuery.isNotEmpty)
+                            TextButton(
+                              onPressed: () {
+                                _searchController.clear();
+                                setState(() {
+                                  _searchQuery = '';
+                                });
+                              },
+                              child: const Text('Limpiar búsqueda'),
+                            ),
+                        ],
+                      ),
+                    )
+                  : GridView.builder(
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            childAspectRatio: 0.75,
+                            crossAxisSpacing: 10,
+                            mainAxisSpacing: 10,
+                          ),
+                      itemCount: joyas.length,
+                      itemBuilder: (context, index) {
+                        final joya = joyas[index];
 
-                  return JewelryCard(jewelry: joya);
-                },
-              ),
+                        return JewelryCard(jewelry: joya);
+                      },
+                    ),
             ),
           ],
         ),
