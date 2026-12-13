@@ -203,3 +203,18 @@ La declaración detallada, con los ejemplos de instrucciones utilizadas, las mod
 
 VIRTUOSA — Elegancia en cada detalle
 Walter Mosquera Perlaza · Universidad ECOTEC · 2026
+
+## Descarga de la aplicación VIRTUOSA
+
+**Versión oficial:** v1.0.0
+
+**Plataforma:** Android
+
+**Tamaño del APK:** 52.8 MB
+
+La aplicación fue compilada, instalada y probada satisfactoriamente en un dispositivo Android Redmi.
+
+- [Lanzamiento oficial VIRTUOSA v1.0.0](https://github.com/wmosquera-hash/ProgramacionMovilVI/releases/tag/v1.0.0)
+- [Descargar APK de VIRTUOSA](https://github.com/wmosquera-hash/ProgramacionMovilVI/releases/download/v1.0.0/app-release.apk)
+
+
