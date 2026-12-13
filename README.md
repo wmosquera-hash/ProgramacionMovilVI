@@ -199,7 +199,7 @@ La declaración detallada, con los ejemplos de instrucciones utilizadas, las mod
     • Repositorio público de VIRTUOSA
     • Pull request recibido #1
     • Repositorio del docente
-    • APK actualizado en GitHub Releases: pendiente de publicación.
+    • APK actualizado en GitHub Releases: publicado oficialmente en la versión v1.0.0.
 
 VIRTUOSA — Elegancia en cada detalle
 Walter Mosquera Perlaza · Universidad ECOTEC · 2026
